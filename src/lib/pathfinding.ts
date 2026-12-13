@@ -1,7 +1,7 @@
 import type {Cell} from "./simulation";
 export type RouteResult={path:number[];cost:number;distance:number;reachable:boolean};
 export function findSafeRoute(cells:Cell[],start:number,target:number):RouteResult{
- const byId=new Map(cells.map(c=>[c.id,c]));if(!byId.has(start)||!byId.has(target))return{path:[],cost:Infinity,distance:0,reachable:false};
+ const byId=new Map(cells.map(c=>[c.id,c]));const startCell=byId.get(start),targetCell=byId.get(target);if(!startCell||!targetCell||startCell.depth>=0.5||targetCell.depth>=0.5)return{path:[],cost:Infinity,distance:0,reachable:false};
  const dist=new Map<number,number>([[start,0]]),prev=new Map<number,number>(),visited=new Set<number>();
  while(visited.size<cells.length){let current=-1,best=Infinity;for(const [id,cost] of dist){if(!visited.has(id)&&cost<best){best=cost;current=id}}if(current<0||current===target)break;visited.add(current);
   const c=byId.get(current)!;const neighbors=[c.y>0?current-12:-1,c.x<11?current+1:-1,c.y<11?current+12:-1,c.x>0?current-1:-1].filter(id=>id>=0);
