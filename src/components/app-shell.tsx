@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Activity, BarChart3, BookOpen, Compass, Droplets, LayoutDashboard, Map, Menu, Pengaturan, ShieldCheck, X } from "lucide-react";
+import { Activity, BarChart3, BookOpen, Compass, Droplets, LayoutDashboard, Map, Menu, Settings, ShieldCheck, X } from "lucide-react";
 
 const nav = [
   { href:"/", label:"Ringkasan", icon:LayoutDashboard },
@@ -12,7 +12,7 @@ const nav = [
   { href:"/analytics", label:"Analisis risiko", icon:BarChart3 },
   { href:"/challenges", label:"Tantangan", icon:ShieldCheck },
   { href:"/scenarios", label:"Skenario tersimpan", icon:BookOpen },
-  { href:"/settings", label:"Pengaturan", icon:Pengaturan }
+  { href:"/settings", label:"Pengaturan", icon:Settings }
 ];
 export function AppShell({children}:{children:React.ReactNode}){
  const path=usePathname(); const [open,setOpen]=useState(false);
