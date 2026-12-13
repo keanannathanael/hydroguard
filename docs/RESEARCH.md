@@ -2,6 +2,12 @@
 
 Last reviewed: 13 December 2026
 
+## Framework security review
+
+The initial Next.js 15.3.3 dependency was outdated and produced a security warning during CI installation. The official Next.js November 2026 security release identifies Next.js 15.5.29 as the patched Maintenance LTS release and Next.js 16.4.5 as the patched Active LTS release. This project stays on the Next.js 15 maintenance line to reduce migration risk while using the patched 15.5.29 release. Next.js 15 maintenance security support is currently extended through 31 January 2027. Recheck the official security page before deployment because another release is scheduled for 15 December 2026.
+
+Official sources: https://nextjs.org/blog/november-2026-security-release and https://nextjs.org/support-policy
+
 ## 1. Competition fit
 
 The project brief matches Algonova Holiday Challenge 2026, theme "My World, My Code", Future Innovators category. The official competition page describes Future Innovators as SMP grade 9 through SMA and accepts useful or entertaining coding projects, including web applications. The submitted work requires a 1–5 minute explanatory video. The official page lists 3 January 2027 at 23:59 WIB as the project submission deadline.

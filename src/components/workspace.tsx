@@ -12,7 +12,9 @@ export function Workspace({view}:{view:View}){
  const route=useMemo(()=>findSafeRoute(cells,13,130),[cells]);
  const flooded=result?.floodedCells??0;const risk=result?riskLabel(result.peakDepthM):"Normal";
  const notify=(s:string)=>{setToast(s);window.setTimeout(()=>setToast(""),2400)};
- const run=()=>{const next=runSimulation({rainfallMmHour:rain,durationMinutes:duration},cells.map(c=>({...c,depth:0})));setCells(next.cells);setRan(true)};\n const installPump=()=>{setCells(prev=>prev.map(c=>c.id===selected?{...c,pump:80}:c));setRan(false);notify("80 mm/hour pump installed on selected cell")};\n const removePump=()=>{setCells(prev=>prev.map(c=>c.id===selected?{...c,pump:0}:c));setRan(false);notify("Pump removed from selected cell")};
+ const run=()=>{const next=runSimulation({rainfallMmHour:rain,durationMinutes:duration},cells.map(c=>({...c,depth:0})));setCells(next.cells);setRan(true)};
+ const installPump=()=>{setCells(prev=>prev.map(c=>c.id===selected?{...c,pump:80}:c));setRan(false);notify("80 mm/hour pump installed on selected cell")};
+ const removePump=()=>{setCells(prev=>prev.map(c=>c.id===selected?{...c,pump:0}:c));setRan(false);notify("Pump removed from selected cell")};
  const reset=()=>{setCells(createCityGrid());setRan(false);setSelected(65)};
  const save=()=>{const item={name:`Scenario ${new Date().toLocaleString("id-ID")}`,rain,duration,pumpCells:cells.filter(c=>c.pump>0).map(c=>c.id),createdAt:new Date().toISOString()};try{const list=JSON.parse(localStorage.getItem("hydroguard-scenarios")||"[]");list.push(item);localStorage.setItem("hydroguard-scenarios",JSON.stringify(list));setSaved([...saved,item.name]);notify("Scenario saved on this device")}catch{notify("Could not save scenario")}};
  const page=titles[view];
