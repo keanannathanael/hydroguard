@@ -6,7 +6,13 @@ const W=12,H=12,CELL_AREA=100;
 const terrainFor=(x:number,y:number):Terrain=>((x*7+y*11)%17===0?"water":(x*3+y*5)%9===0?"green":(x+y)%7===0?"building":(x+y)%4===0?"road":"soil");
 export function createCityGrid():Cell[]{return Array.from({length:W*H},(_,id)=>{const x=id%W,y=Math.floor(id/W);const terrain=terrainFor(x,y);const hill=0.8+((x*13+y*7)%11)*0.045;const valley=(Math.abs(x-5.5)+Math.abs(y-5.5))*0.018;return{id,x,y,elevation:Number((hill+valley).toFixed(3)),depth:0,infiltration:terrain==="green"?18:terrain==="soil"?8:0,drainage:terrain==="road"?14:terrain==="building"?5:terrain==="water"?0:3,terrain,pump:0}})}
 export function runSimulation(input:SimulationInput, source=createCityGrid()):SimulationResult{
- const cells=source.map(c=>({...c,depth:0})); const steps=Math.max(1,Math.min(240,input.steps??Math.ceil(input.durationMinutes/5))); const dt=input.durationMinutes/steps/60; const rain=input.rainfallMmHour/1000*dt;
+ const cells=source.map(c=>({...c,depth:0}));
+ const durationMinutes=Number.isFinite(input.durationMinutes)?Math.max(0,input.durationMinutes):0;
+ const rainfallMmHour=Number.isFinite(input.rainfallMmHour)?Math.max(0,input.rainfallMmHour):0;
+ const requestedSteps=input.steps!==undefined&&Number.isFinite(input.steps)?Math.floor(input.steps):Math.ceil(durationMinutes/5);
+ const steps=Math.max(1,Math.min(240,requestedSteps));
+ const dt=durationMinutes/steps/60;
+ const rain=rainfallMmHour/1000*dt;
  let rainVolume=0,lossVolume=0; 
  for(let step=0;step<steps;step++){
   for(const c of cells){const runoffFactor=c.terrain==="green"||c.terrain==="soil"?0.72:0.96;const added=rain*runoffFactor;c.depth+=added;rainVolume+=added*CELL_AREA;

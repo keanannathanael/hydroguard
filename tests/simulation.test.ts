@@ -25,6 +25,20 @@ describe("HYDROGUARD simulation engine", () => {
     assert.ok(result.floodedCells > 0);
   });
 
+  it("clamps invalid negative rainfall and duration inputs", () => {
+    const result = runSimulation({ rainfallMmHour: -50, durationMinutes: -30 });
+    assert.equal(result.peakDepthM, 0);
+    assert.equal(result.finalVolumeM3, 0);
+  });
+
+  it("reduces final water volume when a pump is installed", () => {
+    const base = createCityGrid();
+    const withPump = base.map(c => c.id === 65 ? { ...c, pump: 80 } : c);
+    const withoutPumpResult = runSimulation({ rainfallMmHour: 180, durationMinutes: 120 }, base);
+    const withPumpResult = runSimulation({ rainfallMmHour: 180, durationMinutes: 120 }, withPump);
+    assert.ok(withPumpResult.finalVolumeM3 < withoutPumpResult.finalVolumeM3);
+  });
+
   it("preserves the simplified water-volume balance", () => {
     const result = runSimulation({ rainfallMmHour: 120, durationMinutes: 90 });
     assert.ok(Math.abs(result.massBalanceErrorM3) < 1e-6, `mass balance error: ${result.massBalanceErrorM3}`);
