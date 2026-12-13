@@ -1,5 +1,6 @@
 "use client";
 import { useMemo,useState } from "react";
+import { motion, WordReveal } from "@/components/animation-system";
 import { Play, RotateCcw, Save, Droplets, XCircle } from "lucide-react";
 import { createCityGrid,runSimulation,riskLabel,type Cell } from "@/lib/simulation";
 import { findSafeRoute } from "@/lib/pathfinding";
@@ -19,7 +20,7 @@ export function Workspace({view}:{view:View}){
  const save=()=>{const item={name:`Skenario ${new Date().toLocaleString("id-ID")}`,rain,duration,pumpCells:cells.filter(c=>c.pump>0).map(c=>c.id),createdAt:new Date().toISOString()};try{const list=JSON.parse(localStorage.getItem("hydroguard-scenarios")||"[]");list.push(item);localStorage.setItem("hydroguard-scenarios",JSON.stringify(list));setSaved([...saved,item.name]);notify("Skenario tersimpan di perangkat ini")}catch{notify("Skenario tidak dapat disimpan")}};
  const page=titles[view];
  return <div className="content">
-  <div className="page-heading"><div><div className="eyebrow">{page.kicker} / HYDROLOGY</div><h1>{page.title}</h1><p>{page.sub}</p></div>{view!=="settings"&&<button className="button" onClick={save}><Save size={14}/> Simpan skenario</button>}</div>
+  <div className="page-heading"><div><div className="eyebrow">{page.kicker} / HYDROLOGY</div><WordReveal text={page.title}/><p>{page.sub}</p></div>{view!=="settings"&&<button className="button" onClick={save}><Save size={14}/> Simpan skenario</button>}</div>
   <div className="metric-grid">
    <Metric label="Intensitas hujan" value={`${rain} mm/jam`} note="Masukan skenario"/>
    <Metric label="Kedalaman air maksimum" value={result?`${result.peakDepthM.toFixed(2)} m`:"0.00 m"} note={result?"Nilai maksimum hasil simulasi":"Jalankan simulasi untuk menghitung"}/>
@@ -37,5 +38,5 @@ export function Workspace({view}:{view:View}){
   {toast&&<div className="toast" role="status">{toast}</div>}
  </div>
 }
-function Metric({label,value,note}:{label:string,value:string,note:string}){return <div className="metric"><div className="metric-label">{label}</div><div className="metric-value">{value}</div><div className="metric-note">{note}</div></div>}
-function PanelTitle({title,subtitle}:{title:string,subtitle?:string}){return <div className="panel-head"><div><h2>{title}</h2>{subtitle&&<p>{subtitle}</p>}</div></div>}
+function Metric({label,value,note}:{label:string,value:string,note:string}){return <motion.div className="metric" initial={{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:0.35}} transition={{duration:0.48,ease:[0.22,1,0.36,1]}} whileHover={{y:-4,borderColor:"#9BB4BE",transition:{duration:0.2}}}><div className="metric-label">{label}</div><div className="metric-value">{value}</div><div className="metric-note">{note}</div></motion.div>}
+function PanelTitle({title,subtitle}:{title:string,subtitle?:string}){return <div className="panel-head"><div><motion.h2 initial={{opacity:0,x:-8}} whileInView={{opacity:1,x:0}} viewport={{once:true}} transition={{duration:0.35}}>{title}</motion.h2>{subtitle&&<p>{subtitle}</p>}</div></div>}
