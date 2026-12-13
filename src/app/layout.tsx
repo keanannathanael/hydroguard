@@ -3,8 +3,8 @@ import "./globals.css";
 import { AppShell } from "@/components/app-shell";
 
 export const metadata: Metadata = {
-  title: "HYDROGUARD | Urban Flood Lab",
-  description: "An educational urban flood simulation and safer-route exploration platform."
+  title: "HYDROGUARD | Laboratorium Banjir Perkotaan",
+  description: "Platform edukasi untuk simulasi banjir perkotaan dan eksplorasi rute yang lebih aman."
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
