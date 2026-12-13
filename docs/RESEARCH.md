@@ -4,7 +4,7 @@ Last reviewed: 13 December 2026
 
 ## Framework security review
 
-The initial Next.js 15.3.3 dependency was outdated and produced a security warning during CI installation. The official Next.js November 2026 security release identifies Next.js 15.5.29 as the patched Maintenance LTS release and Next.js 16.4.5 as the patched Active LTS release. This project stays on the Next.js 15 maintenance line to reduce migration risk while using the patched 15.5.29 release. Next.js 15 maintenance security support is currently extended through 31 January 2027. Recheck the official security page before deployment because another release is scheduled for 15 December 2026.
+The initial Next.js 15.3.3 dependency was outdated and produced a security warning during CI installation. The official Next.js November 2026 security release identifies Next.js 15.5.29 as the patched Maintenance LTS release and Next.js 16.4.5 as the patched Active LTS release. This project stays on the Next.js 15 maintenance line to reduce migration risk while using the patched 15.5.29 release. Next.js 15 maintenance security support is currently extended through 31 January 2027. Recheck the official security page before deployment because another release is scheduled for 15 December 2026. The npm audit run also identified a vulnerable nested PostCSS version in Next.js. The dependency tree now overrides PostCSS to 8.5.35, which is newer than the patched 8.5.23 release. This override must pass CI and be rechecked after framework updates.
 
 Official sources: https://nextjs.org/blog/november-2026-security-release and https://nextjs.org/support-policy
 
