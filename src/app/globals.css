@@ -125,3 +125,15 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
+
+/* Scroll-linked typography and motion surfaces */
+.reveal-word { display: inline-block; margin-right: .23em; will-change: transform, opacity, filter; }
+.page-heading h1 { overflow-wrap: anywhere; }
+.metric { transform: translateZ(0); transition: border-color .2s ease, background-color .2s ease; }
+.metric:hover { background: #FBFDFD; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal-word { will-change: auto; }
+}
