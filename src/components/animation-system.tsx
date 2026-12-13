@@ -66,8 +66,8 @@ export function WordReveal({ text }: { text: string }) {
           ease: "none",
           scrollTrigger: {
             trigger: element,
-            start: "top 88%",
-            end: "top 48%",
+            start: "top top+=40",
+            end: "top top-=120",
             scrub: 0.7,
           },
         },
