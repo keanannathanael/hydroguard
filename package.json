@@ -1,29 +1,8 @@
-# HYDROGUARD
-
-Browser-based flood simulation and urban risk management platform.
-
-## Stack
-- Next.js 15 App Router
-- TypeScript
-- React 19
-- Tailwind CSS
-- Lucide SVG icons
-
-## Local development
-```bash
-npm install
-npm run dev
-```
-
-Open http://localhost:3000.
-
-## Build
-```bash
-npm run build
-```
-
-## Project status
-This is the initial interface prototype. The flood grid is currently illustrative. The hydrological simulation engine and Dijkstra evacuation routing are not yet implemented or validated. Do not use the sample indicators as real flood forecasts.
-
-## Deploy
-Import this repository into Vercel as a Next.js project after the application source files have been uploaded.
+{
+  "name": "hydroguard",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {"dev":"next dev","build":"next build","start":"next start","lint":"tsc --noEmit"},
+  "dependencies": {"lucide-react":"^0.468.0","next":"15.3.3","react":"^19.0.0","react-dom":"^19.0.0"},
+  "devDependencies": {"@types/node":"^22.13.0","@types/react":"^19.0.0","@types/react-dom":"^19.0.0","autoprefixer":"^10.4.20","postcss":"^8.5.3","tailwindcss":"^3.4.17","typescript":"^5.8.2"}
+}
