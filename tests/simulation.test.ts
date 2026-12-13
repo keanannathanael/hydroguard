@@ -59,7 +59,7 @@ describe("flood-aware Dijkstra routing", () => {
     assert.equal(result.reachable, false);
   });
 
-  it("does not include impassable cells in a route", () => {
+  it("rejects flooded start and destination cells", () => {\n    const floodedStart = createCityGrid().map(c => c.id === 0 ? { ...c, depth: 0.5 } : c);\n    const floodedTarget = createCityGrid().map(c => c.id === 143 ? { ...c, depth: 0.5 } : c);\n    assert.equal(findSafeRoute(floodedStart, 0, 143).reachable, false);\n    assert.equal(findSafeRoute(floodedTarget, 0, 143).reachable, false);\n  });\n\n  it("does not include impassable cells in a route", () => {
     const cells = createCityGrid().map(c => c.id === 1 ? { ...c, depth: 0.6 } : c);
     const result = findSafeRoute(cells, 0, 2);
     assert.equal(result.reachable, true);
